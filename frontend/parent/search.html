@@ -31,8 +31,8 @@
 
         <div class="dropdown">
           <button class="btn btn-light d-flex align-items-center gap-2 border rounded-pill px-2 py-1" data-bs-toggle="dropdown">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Jessica Miller" class="rounded-circle" width="32" height="32" style="object-fit:cover;">
-            <span class="fw-semibold small d-none d-md-inline">Jessica Miller</span>
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Priya Sharma" class="rounded-circle" width="32" height="32" style="object-fit:cover;">
+            <span class="fw-semibold small d-none d-md-inline">Priya Sharma</span>
             <i class="bi bi-chevron-down small text-muted"></i>
           </button>
           <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3">
@@ -79,13 +79,13 @@
               <div class="col-md-5">
                 <div class="input-group">
                   <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
-                  <input type="text" class="form-control border-start-0" placeholder="Search by skill, name, or specialty..." value="Toddler CPR">
+                  <input type="text" class="form-control border-start-0" placeholder="Search by skill, name, or specialty...">
                 </div>
               </div>
               <div class="col-md-4">
                 <div class="input-group">
                   <span class="input-group-text bg-light border-end-0"><i class="bi bi-geo-alt text-muted"></i></span>
-                  <input type="text" class="form-control border-start-0" placeholder="City or Postal Code" value="San Francisco, CA">
+                  <input type="text" class="form-control border-start-0" placeholder="City or Postal Code" value="Mumbai, Maharashtra">
                 </div>
               </div>
               <div class="col-md-3">
@@ -111,18 +111,18 @@
               <div class="mb-4">
                 <div class="d-flex justify-content-between small fw-semibold mb-1">
                   <span>Distance Radius</span>
-                  <span class="text-primary fw-bold" id="distanceVal">Within 5 miles</span>
+                  <span class="text-primary fw-bold" id="distanceVal">Within 5 km</span>
                 </div>
-                <input type="range" class="form-range" min="1" max="25" value="5" oninput="document.getElementById('distanceVal').textContent = `Within ${this.value} miles`">
+                <input type="range" class="form-range" min="1" max="25" value="5" oninput="document.getElementById('distanceVal').textContent = `Within ${this.value} km`">
               </div>
 
               <!-- Hourly Rate Slider -->
               <div class="mb-4">
                 <div class="d-flex justify-content-between small fw-semibold mb-1">
                   <span>Max Hourly Rate</span>
-                  <span class="text-primary fw-bold" id="rateVal">$35/hr</span>
+                  <span class="text-primary fw-bold" id="rateVal">₹350/hr</span>
                 </div>
-                <input type="range" class="form-range" min="15" max="80" value="35" oninput="document.getElementById('rateVal').textContent = `$${this.value}/hr`">
+                <input type="range" class="form-range" min="150" max="1000" value="350" step="50" oninput="document.getElementById('rateVal').textContent = `₹${this.value}/hr`">
               </div>
 
               <!-- Star Rating Filter -->
@@ -167,7 +167,7 @@
                 </div>
               </div>
 
-              <button class="btn btn-primary btn-sm w-100" onclick="showToast('Filter Applied', 'Updated search results matching your filter criteria.', 'success')">Apply Filter</button>
+              <button class="btn btn-primary btn-sm w-100" type="button" onclick="loadCaregivers()">Apply Filter</button>
             </div>
           </div>
 
@@ -175,20 +175,20 @@
           <div class="col-lg-8 col-xl-9">
             
             <div class="d-flex justify-content-between align-items-center mb-3">
-              <span class="text-muted small">Showing <strong class="text-dark">6</strong> Verified Caregivers in San Francisco</span>
+              <span class="text-muted small">Showing <strong class="text-dark" id="resultsCount">6</strong> Verified Caregivers</span>
               <div class="d-flex align-items-center gap-2">
                 <span class="small text-muted d-none d-sm-inline">Sort by:</span>
-                <select class="form-select form-select-sm" style="width: 170px;">
-                  <option selected>AI Best Match</option>
-                  <option>Rating: High to Low</option>
-                  <option>Price: Low to High</option>
-                  <option>Experience: Highest</option>
+                <select class="form-select form-select-sm" id="sortSelect" style="width: 170px;" onchange="loadCaregivers()">
+                  <option value="ai_best_match" selected>AI Best Match</option>
+                  <option value="rating_desc">Rating: High to Low</option>
+                  <option value="rate_asc">Price: Low to High</option>
+                  <option value="experience_desc">Experience: Highest</option>
                 </select>
               </div>
             </div>
 
             <!-- Grid of Caregiver Cards -->
-            <div class="row g-3">
+            <div class="row g-3" id="caregiverResultsGrid">
               
               <!-- Result 1 -->
               <div class="col-md-6">
@@ -196,20 +196,20 @@
                   <div>
                     <div class="d-flex justify-content-between align-items-start mb-2">
                       <div class="d-flex gap-3 align-items-center">
-                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&auto=format&fit=crop&q=80" alt="Sarah Jenkins" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&auto=format&fit=crop&q=80" alt="Neha Verma" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
                         <div>
-                          <h6 class="fw-bold mb-0">Sarah Jenkins</h6>
+                          <h6 class="fw-bold mb-0">Neha Verma</h6>
                           <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verified</span>
                         </div>
                       </div>
-                      <span class="fw-bold text-primary fs-5">$25<small class="fs-7 text-muted">/hr</small></span>
+                      <span class="fw-bold text-primary fs-5">₹250<small class="fs-7 text-muted">/hr</small></span>
                     </div>
 
                     <div class="d-flex align-items-center gap-2 small mb-2">
                       <span class="star-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
                       <span class="fw-bold">4.9</span>
                       <span class="text-muted">(48 reviews)</span>
-                      <span class="badge bg-light text-muted ms-auto"><i class="bi bi-geo-alt me-1"></i>1.2 miles</span>
+                      <span class="badge bg-light text-muted ms-auto"><i class="bi bi-geo-alt me-1"></i>1.2 km</span>
                     </div>
 
                     <p class="text-muted small mb-3">Certified Early Childhood Educator with 6 years experience caring for infants and toddlers. Pediatric First Aid certified.</p>
@@ -234,20 +234,20 @@
                   <div>
                     <div class="d-flex justify-content-between align-items-start mb-2">
                       <div class="d-flex gap-3 align-items-center">
-                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&auto=format&fit=crop&q=80" alt="Elena Rodriguez" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&auto=format&fit=crop&q=80" alt="Meera Iyer" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
                         <div>
-                          <h6 class="fw-bold mb-0">Elena Rodriguez</h6>
+                          <h6 class="fw-bold mb-0">Meera Iyer</h6>
                           <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verified</span>
                         </div>
                       </div>
-                      <span class="fw-bold text-primary fs-5">$30<small class="fs-7 text-muted">/hr</small></span>
+                      <span class="fw-bold text-primary fs-5">₹300<small class="fs-7 text-muted">/hr</small></span>
                     </div>
 
                     <div class="d-flex align-items-center gap-2 small mb-2">
                       <span class="star-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></span>
                       <span class="fw-bold">4.8</span>
                       <span class="text-muted">(32 reviews)</span>
-                      <span class="badge bg-light text-muted ms-auto"><i class="bi bi-geo-alt me-1"></i>2.4 miles</span>
+                      <span class="badge bg-light text-muted ms-auto"><i class="bi bi-geo-alt me-1"></i>2.4 km</span>
                     </div>
 
                     <p class="text-muted small mb-3">Specialized in Special Needs and Autism spectrum support. Fluent in English and Spanish. 8+ years of dedicated experience.</p>
@@ -272,20 +272,20 @@
                   <div>
                     <div class="d-flex justify-content-between align-items-start mb-2">
                       <div class="d-flex gap-3 align-items-center">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80" alt="Marcus Chen" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80" alt="Arjun Mehta" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
                         <div>
-                          <h6 class="fw-bold mb-0">Marcus Chen</h6>
+                          <h6 class="fw-bold mb-0">Arjun Mehta</h6>
                           <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verified</span>
                         </div>
                       </div>
-                      <span class="fw-bold text-primary fs-5">$28<small class="fs-7 text-muted">/hr</small></span>
+                      <span class="fw-bold text-primary fs-5">₹280<small class="fs-7 text-muted">/hr</small></span>
                     </div>
 
                     <div class="d-flex align-items-center gap-2 small mb-2">
                       <span class="star-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
                       <span class="fw-bold">5.0</span>
                       <span class="text-muted">(61 reviews)</span>
-                      <span class="badge bg-light text-muted ms-auto"><i class="bi bi-geo-alt me-1"></i>3.1 miles</span>
+                      <span class="badge bg-light text-muted ms-auto"><i class="bi bi-geo-alt me-1"></i>3.1 km</span>
                     </div>
 
                     <p class="text-muted small mb-3">Former pediatric assistant. Passionate about creative arts, homework mentoring, and active outdoor safety for children.</p>
@@ -310,20 +310,20 @@
                   <div>
                     <div class="d-flex justify-content-between align-items-start mb-2">
                       <div class="d-flex gap-3 align-items-center">
-                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&auto=format&fit=crop&q=80" alt="Chloe Davis" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&auto=format&fit=crop&q=80" alt="Kavya Nair" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
                         <div>
-                          <h6 class="fw-bold mb-0">Chloe Davis</h6>
+                          <h6 class="fw-bold mb-0">Kavya Nair</h6>
                           <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verified</span>
                         </div>
                       </div>
-                      <span class="fw-bold text-primary fs-5">$22<small class="fs-7 text-muted">/hr</small></span>
+                      <span class="fw-bold text-primary fs-5">₹220<small class="fs-7 text-muted">/hr</small></span>
                     </div>
 
                     <div class="d-flex align-items-center gap-2 small mb-2">
                       <span class="star-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></span>
                       <span class="fw-bold">4.7</span>
                       <span class="text-muted">(29 reviews)</span>
-                      <span class="badge bg-light text-muted ms-auto"><i class="bi bi-geo-alt me-1"></i>4.0 miles</span>
+                      <span class="badge bg-light text-muted ms-auto"><i class="bi bi-geo-alt me-1"></i>4.0 km</span>
                     </div>
 
                     <p class="text-muted small mb-3">Certified Newborn Care Specialist with gentle sleep training background. Warm, attentive, and highly dependable.</p>
@@ -371,6 +371,131 @@
   <!-- Bootstrap JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Custom JS -->
+  <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script>
+    function buildCaregiverCard(cg) {
+      const col = document.createElement('div');
+      col.className = 'col-md-6';
+
+      const card = document.createElement('div');
+      card.className = 'carenest-card p-4 h-100 bg-white d-flex flex-column justify-content-between';
+
+      const top = document.createElement('div');
+      const header = document.createElement('div');
+      header.className = 'd-flex justify-content-between align-items-start mb-2';
+
+      const leftInfo = document.createElement('div');
+      const nameEl = document.createElement('h6');
+      nameEl.className = 'fw-bold mb-1';
+      nameEl.textContent = cg.full_name;
+      const badge = document.createElement('span');
+      badge.className = 'badge-verified';
+      badge.innerHTML = '<i class="bi bi-patch-check-fill"></i> ';
+      badge.appendChild(document.createTextNode(cg.verification_tier === 'tier_3' ? 'Tier 3 Verified' : 'Verified'));
+      leftInfo.appendChild(nameEl);
+      leftInfo.appendChild(badge);
+
+      const rate = document.createElement('span');
+      rate.className = 'fw-bold text-primary fs-5';
+      rate.textContent = `₹${parseFloat(cg.hourly_rate).toFixed(0)}/hr`;
+
+      header.appendChild(leftInfo);
+      header.appendChild(rate);
+
+      const ratingRow = document.createElement('div');
+      ratingRow.className = 'd-flex align-items-center gap-2 small mb-2';
+      ratingRow.innerHTML = '<span class="star-rating"><i class="bi bi-star-fill"></i></span>';
+      const ratingVal = document.createElement('span');
+      ratingVal.className = 'fw-bold';
+      ratingVal.textContent = cg.average_rating;
+      const revCnt = document.createElement('span');
+      revCnt.className = 'text-muted';
+      revCnt.textContent = `(${cg.review_count} reviews)`;
+      const loc = document.createElement('span');
+      loc.className = 'badge bg-light text-muted ms-auto';
+      loc.textContent = `${cg.city}${cg.state ? ', ' + cg.state : ''}`;
+      ratingRow.appendChild(ratingVal);
+      ratingRow.appendChild(revCnt);
+      ratingRow.appendChild(loc);
+
+      const bio = document.createElement('p');
+      bio.className = 'text-muted small mb-3';
+      bio.textContent = cg.headline || cg.bio || '';
+
+      const skillsWrap = document.createElement('div');
+      skillsWrap.className = 'd-flex flex-wrap gap-1 mb-3';
+      (cg.skills || []).slice(0, 4).forEach((s) => {
+        const sb = document.createElement('span');
+        sb.className = 'badge-skill';
+        sb.textContent = s.name;
+        skillsWrap.appendChild(sb);
+      });
+
+      top.appendChild(header);
+      top.appendChild(ratingRow);
+      top.appendChild(bio);
+      top.appendChild(skillsWrap);
+
+      const actions = document.createElement('div');
+      actions.className = 'd-flex gap-2 pt-2 border-top';
+      const profLink = document.createElement('a');
+      profLink.href = `caregiver_profile.html?id=${encodeURIComponent(cg.id)}`;
+      profLink.className = 'btn btn-outline-primary btn-sm flex-fill';
+      profLink.textContent = 'View Profile';
+      const bookLink = document.createElement('a');
+      bookLink.href = `booking.html?caregiver_id=${encodeURIComponent(cg.id)}&caregiver=${encodeURIComponent(cg.full_name)}&rate=${encodeURIComponent(cg.hourly_rate)}`;
+      bookLink.className = 'btn btn-primary btn-sm flex-fill';
+      bookLink.textContent = 'Book Now';
+      actions.appendChild(profLink);
+      actions.appendChild(bookLink);
+
+      card.appendChild(top);
+      card.appendChild(actions);
+      col.appendChild(card);
+      return col;
+    }
+
+    async function loadCaregivers() {
+      const sort = document.getElementById('sortSelect')?.value || 'ai_best_match';
+      const maxRateEl = document.getElementById('rateVal');
+      const maxRate = maxRateEl ? parseInt(maxRateEl.textContent.replace(/\D/g, ''), 10) : 1000;
+      const params = new URLSearchParams({ sort, max_rate: maxRate });
+      const searchInput = document.querySelector('input[placeholder*="Search by skill"]');
+      const locInput = document.querySelector('input[placeholder*="City or Postal Code"]');
+      if (searchInput && searchInput.value.trim()) params.set('q', searchInput.value.trim());
+      if (locInput && locInput.value.trim()) params.set('location', locInput.value.trim());
+
+      try {
+        const res = await CareNestAPI.get(`/caregivers/search/?${params.toString()}`);
+        const grid = document.getElementById('caregiverResultsGrid');
+        const countEl = document.getElementById('resultsCount');
+        const items = (res.data && res.data.results) || [];
+        if (countEl) countEl.textContent = String(items.length);
+        grid.innerHTML = '';
+        if (items.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'col-12';
+          empty.innerHTML = '<div class="carenest-card p-4 bg-white text-center text-muted">No verified caregivers match your current filters.</div>';
+          grid.appendChild(empty);
+          return;
+        }
+        items.forEach((cg) => grid.appendChild(buildCaregiverCard(cg)));
+      } catch (err) {
+        showToast('API Notice', err.message, 'warning');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const searchForm = document.querySelector('main form');
+      if (searchForm) {
+        searchForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          loadCaregivers();
+        });
+      }
+      loadCaregivers();
+    });
+  </script>
 </body>
 </html>

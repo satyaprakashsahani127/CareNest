@@ -74,8 +74,8 @@
 
         <div class="dropdown">
           <button class="btn btn-light d-flex align-items-center gap-2 border rounded-pill px-2 py-1" data-bs-toggle="dropdown">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Jessica Miller" class="rounded-circle" width="32" height="32" style="object-fit:cover;">
-            <span class="fw-semibold small d-none d-md-inline">Jessica Miller</span>
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Priya Sharma" class="rounded-circle" width="32" height="32" style="object-fit:cover;">
+            <span class="fw-semibold small d-none d-md-inline">Priya Sharma</span>
             <i class="bi bi-chevron-down small text-muted"></i>
           </button>
           <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3">
@@ -159,7 +159,7 @@
                 <!-- Bot Intro Message -->
                 <div class="chat-bubble chat-bubble-bot">
                   <p class="mb-1 fw-semibold text-primary"><i class="bi bi-robot me-1"></i>CareNest AI</p>
-                  <p class="mb-0">Hello Jessica! I am your 24/7 CareNest Assistant. Ask me anything about caregiver background checks, matching recommendations for Liam, or booking policies!</p>
+                  <p class="mb-0">Hello Priya! I am your 24/7 CareNest Assistant. Ask me anything about caregiver background checks, matching recommendations for Aarav, or booking policies!</p>
                 </div>
 
                 <!-- Sample Past Interaction -->
@@ -229,11 +229,11 @@
               
               <div class="p-3 bg-danger-light rounded-3 text-danger fw-bold small mb-2 d-flex align-items-center gap-2">
                 <i class="bi bi-exclamation-triangle-fill fs-5"></i>
-                <span>Emergency Services: 911</span>
+                <span>Emergency Services: 112</span>
               </div>
               <div class="p-3 bg-light rounded-3 text-dark fw-semibold small d-flex align-items-center gap-2">
                 <i class="bi bi-headset text-primary fs-5"></i>
-                <span>CareNest Urgent Line: +1 (800) 555-6378</span>
+                <span>CareNest Urgent Line: +91 1800-102-6378</span>
               </div>
             </div>
 
@@ -248,6 +248,7 @@
   <!-- Bootstrap JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Custom JS -->
+  <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
 
   <script>
@@ -256,7 +257,7 @@
       handleSendMessage(new Event('submit'));
     }
 
-    function handleSendMessage(e) {
+    async function handleSendMessage(e) {
       e.preventDefault();
       const input = document.getElementById('chatInput');
       const text = input.value.trim();
@@ -265,42 +266,55 @@
       const chatFeed = document.getElementById('chatFeed');
       const typingIndicator = document.getElementById('typingIndicator');
 
-      // Append User message
+      // Append User message safely
       const userBubble = document.createElement('div');
       userBubble.className = 'chat-bubble chat-bubble-user';
       userBubble.textContent = text;
       chatFeed.insertBefore(userBubble, typingIndicator);
 
       input.value = '';
-      chatFeed.scrollTop = chatFeed.scrollHeight;
-
-      // Show typing indicator
       typingIndicator.style.display = 'block';
       chatFeed.scrollTop = chatFeed.scrollHeight;
 
-      // Simulate AI response
-      setTimeout(() => {
+      try {
+        const res = await CareNestAPI.post('/chatbot/message/', {
+          message: text,
+          session_id: 'web-session',
+        });
+        const reply = (res.data && res.data.reply) || 'Sorry, I could not generate a response right now.';
+        appendBotBubble(chatFeed, typingIndicator, reply, res.data?.intent, res.data?.confidence);
+      } catch (err) {
+        appendBotBubble(chatFeed, typingIndicator, err.message, null, null);
+      } finally {
         typingIndicator.style.display = 'none';
-        
-        let reply = "CareNest AI is trained on verified childcare safety protocols. Your request has been noted! You can also check our FAQ guides or consult an administrator.";
-        const lower = text.toLowerCase();
-
-        if (lower.includes('cancellation') || lower.includes('refund')) {
-          reply = "You can cancel any booking free of charge up to 12 hours prior to the session start time directly from your 'My Bookings' tab.";
-        } else if (lower.includes('verify') || lower.includes('background') || lower.includes('criminal')) {
-          reply = "All CareNest caregivers undergo mandatory government-issued photo ID checks, nationwide criminal database screening, and professional CPR/medical credential verification prior to approval.";
-        } else if (lower.includes('match') || lower.includes('recommend') || lower.includes('ai')) {
-          reply = "Our Hybrid AI recommendation model computes compatibility by evaluating child age, allergies, required caregiver certifications, location proximity (Content-Based), and satisfaction scores from parents with similar child needs (Collaborative Filtering).";
-        } else if (lower.includes('checklist') || lower.includes('first-time') || lower.includes('prepare')) {
-          reply = "Key preparation tips: 1) Leave emergency contacts visible on the fridge. 2) Review allergies/EpiPen locations. 3) Show the first-aid kit. 4) Clarify bedtime and snack routines.";
-        }
-
-        const botBubble = document.createElement('div');
-        botBubble.className = 'chat-bubble chat-bubble-bot';
-        botBubble.innerHTML = `<p class="mb-1 fw-semibold text-primary"><i class="bi bi-robot me-1"></i>CareNest AI</p><p class="mb-0">${reply}</p>`;
-        chatFeed.insertBefore(botBubble, typingIndicator);
         chatFeed.scrollTop = chatFeed.scrollHeight;
-      }, 900);
+      }
+    }
+
+    function appendBotBubble(chatFeed, typingIndicator, reply, intent, confidence) {
+      const botBubble = document.createElement('div');
+      botBubble.className = 'chat-bubble chat-bubble-bot';
+
+      const header = document.createElement('p');
+      header.className = 'mb-1 fw-semibold text-primary';
+      header.innerHTML = '<i class="bi bi-robot me-1"></i>CareNest AI';
+
+      const body = document.createElement('p');
+      body.className = 'mb-0';
+      body.textContent = reply;
+
+      botBubble.appendChild(header);
+      botBubble.appendChild(body);
+
+      if (intent) {
+        const meta = document.createElement('div');
+        meta.className = 'small text-muted mt-1';
+        const pct = confidence != null ? ` (${Math.round(confidence * 100)}% confidence)` : '';
+        meta.textContent = `Intent: ${intent}${pct}`;
+        botBubble.appendChild(meta);
+      }
+
+      chatFeed.insertBefore(botBubble, typingIndicator);
     }
 
     function clearChat() {

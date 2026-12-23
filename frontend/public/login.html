@@ -220,6 +220,7 @@
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Custom JS -->
+  <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
 
   <script>
@@ -252,16 +253,31 @@
       }
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
       const role = document.getElementById('selectedRole').value;
-      showToast('Signing In', `Redirecting to ${role.toUpperCase()} workspace...`, 'success');
-      
-      setTimeout(() => {
-        if (role === 'parent') window.location.href = '../parent/dashboard.html';
-        else if (role === 'caregiver') window.location.href = '../caregiver/dashboard.html';
-        else window.location.href = '../admin/dashboard.html';
-      }, 1000);
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('submitBtn');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Signing In...';
+
+      try {
+        const res = await CareNestAPI.post('/accounts/login/', { email, password, role });
+        CareNestAPI.saveSession(res.data.tokens, res.data.user);
+        showToast('Signed In', `Welcome back, ${res.data.user.first_name}!`, 'success');
+
+        setTimeout(() => {
+          if (role === 'parent') window.location.href = '../parent/dashboard.html';
+          else if (role === 'caregiver') window.location.href = '../caregiver/dashboard.html';
+          else window.location.href = '../admin/dashboard.html';
+        }, 700);
+      } catch (err) {
+        showToast('Sign In Failed', err.message, 'danger');
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
     }
   </script>
 </body>

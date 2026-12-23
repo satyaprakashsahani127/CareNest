@@ -31,8 +31,8 @@
 
         <div class="dropdown">
           <button class="btn btn-light d-flex align-items-center gap-2 border rounded-pill px-2 py-1" data-bs-toggle="dropdown">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Jessica Miller" class="rounded-circle" width="32" height="32" style="object-fit:cover;">
-            <span class="fw-semibold small d-none d-md-inline">Jessica Miller</span>
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Priya Sharma" class="rounded-circle" width="32" height="32" style="object-fit:cover;">
+            <span class="fw-semibold small d-none d-md-inline">Priya Sharma</span>
             <i class="bi bi-chevron-down small text-muted"></i>
           </button>
           <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3">
@@ -88,7 +88,7 @@
           <!-- Child Profile Tabs -->
           <ul class="nav nav-pills mt-3 pt-3 border-top gap-2">
             <li class="nav-item">
-              <button class="nav-link active btn-sm fw-bold px-3" type="button"><i class="bi bi-person-fill me-1"></i>Liam (2 yrs, Toddler)</button>
+              <button class="nav-link active btn-sm fw-bold px-3" type="button"><i class="bi bi-person-fill me-1"></i>Aarav (2 yrs, Toddler)</button>
             </li>
             <li class="nav-item">
               <button class="nav-link btn-sm fw-bold px-3 btn-light text-muted" type="button"><i class="bi bi-person-plus me-1"></i>+ New Profile</button>
@@ -105,7 +105,7 @@
             <div class="row g-3 mb-4">
               <div class="col-md-6">
                 <label class="form-label">Child Name / Nickname</label>
-                <input type="text" class="form-control" value="Liam" required>
+                <input type="text" class="form-control" value="Aarav" required>
               </div>
               <div class="col-md-6">
                 <label class="form-label">Age Category</label>
@@ -152,7 +152,7 @@
               </div>
               <div class="col-12">
                 <label class="form-label">Special Instructions / Medication Details</label>
-                <textarea class="form-control" rows="2" placeholder="e.g. EpiPen kept in kitchen cabinet. Liam is allergic to peanuts and tree nuts."></textarea>
+                <textarea class="form-control" rows="2" placeholder="e.g. EpiPen kept in kitchen cabinet. Aarav is allergic to peanuts and tree nuts."></textarea>
               </div>
             </div>
 
@@ -208,9 +208,9 @@
               <div class="col-md-6">
                 <div class="d-flex justify-content-between">
                   <label class="form-label">Max Hourly Rate</label>
-                  <span class="fw-bold text-primary" id="budgetValue">$35/hr</span>
+                  <span class="fw-bold text-primary" id="budgetValue">₹350/hr</span>
                 </div>
-                <input type="range" class="form-range mt-2" id="budgetRange" min="15" max="80" value="35">
+                <input type="range" class="form-range mt-2" id="budgetRange" min="150" max="1000" value="350" step="50">
               </div>
             </div>
 
@@ -237,12 +237,14 @@
   <!-- Bootstrap JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Custom JS -->
+  <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/live_parent.js"></script>
 
   <script>
     function handleSaveRequirements(e) {
       e.preventDefault();
-      showToast('Requirements Saved', 'Recalculating AI matches for Liam...', 'success');
+      showToast('Requirements Saved', 'Recalculating AI matches for Aarav...', 'success');
       setTimeout(() => {
         window.location.href = 'recommendations.html';
       }, 1000);

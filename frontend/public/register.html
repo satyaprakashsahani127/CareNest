@@ -85,33 +85,33 @@
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
                   <label class="form-label">First Name</label>
-                  <input type="text" class="form-control" placeholder="e.g. Jessica" required>
+                  <input type="text" class="form-control" placeholder="e.g. Priya" required>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label">Last Name</label>
-                  <input type="text" class="form-control" placeholder="e.g. Miller" required>
+                  <input type="text" class="form-control" placeholder="e.g. Sharma" required>
                 </div>
               </div>
 
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
                   <label class="form-label">Email Address</label>
-                  <input type="email" class="form-control" placeholder="jessica@example.com" required>
+                  <input type="email" class="form-control" placeholder="priya@example.com" required>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label">Phone Number</label>
-                  <input type="tel" class="form-control" placeholder="(555) 000-0000" required>
+                  <input type="tel" class="form-control" placeholder="+91 98000 00000" required>
                 </div>
               </div>
 
               <div class="row g-3 mb-3">
                 <div class="col-md-6">
                   <label class="form-label">City / Region</label>
-                  <input type="text" class="form-control" placeholder="e.g. New York, NY" required>
+                  <input type="text" class="form-control" placeholder="e.g. Bengaluru, Karnataka" required>
                 </div>
                 <div class="col-md-6">
-                  <label class="form-label">Postal / Zip Code</label>
-                  <input type="text" class="form-control" placeholder="10001" required>
+                  <label class="form-label">PIN Code</label>
+                  <input type="text" class="form-control" placeholder="560001" required>
                 </div>
               </div>
 
@@ -157,8 +157,8 @@
                     </select>
                   </div>
                   <div class="col-md-6">
-                    <label class="form-label">Hourly Rate ($ / hour)</label>
-                    <input type="number" class="form-control" placeholder="25" min="15" max="100">
+                    <label class="form-label">Hourly Rate (₹ / hour)</label>
+                    <input type="number" class="form-control" placeholder="250" min="150" max="1500">
                   </div>
                 </div>
 
@@ -277,6 +277,7 @@
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Custom JS -->
+  <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
 
   <script>
@@ -314,18 +315,72 @@
       }
     }
 
-    function handleRegister(e) {
+    async function handleRegister(e) {
       e.preventDefault();
+      const form = e.target;
       const role = document.getElementById('registerRole').value;
-      showToast('Account Created', `Welcome to CareNest! Loading your ${role.toUpperCase()} setup...`, 'success');
-      
-      setTimeout(() => {
-        if (role === 'parent') {
-          window.location.href = '../parent/child_requirements.html';
-        } else {
-          window.location.href = '../caregiver/verification_documents.html';
-        }
-      }, 1200);
+      const inputs = form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input[type="password"]');
+      const firstName = inputs[0]?.value.trim() || '';
+      const lastName = inputs[1]?.value.trim() || '';
+      const email = form.querySelector('input[type="email"]')?.value.trim() || '';
+      const phone = form.querySelector('input[type="tel"]')?.value.trim() || '';
+      const city = inputs[4]?.value.trim() || '';
+      const postalCode = inputs[5]?.value.trim() || '';
+      const passwords = form.querySelectorAll('input[type="password"]');
+      const termsAccepted = document.getElementById('termsCheck')?.checked || false;
+
+      const payload = {
+        role,
+        first_name: firstName,
+        last_name: lastName,
+        email,
+        phone,
+        city,
+        postal_code: postalCode,
+        password: passwords[0]?.value || '',
+        confirm_password: passwords[1]?.value || '',
+        terms_accepted: termsAccepted,
+      };
+
+      if (role === 'parent') {
+        const selects = document.getElementById('parentFields').querySelectorAll('select');
+        payload.num_children = selects[0]?.value || '';
+        payload.primary_child_age = selects[1]?.value || '';
+        payload.special_needs = document.getElementById('parentFields').querySelector('textarea')?.value.trim() || '';
+      } else {
+        const cgSection = document.getElementById('caregiverFields');
+        payload.years_experience = cgSection.querySelector('select')?.value || '';
+        const rateVal = cgSection.querySelector('input[type="number"]')?.value;
+        if (rateVal) payload.hourly_rate = rateVal;
+        payload.skills = Array.from(cgSection.querySelectorAll('input[type="checkbox"]:checked')).map((cb) => {
+          const label = cgSection.querySelector(`label[for="${cb.id}"]`);
+          return label ? label.textContent.trim() : cb.id;
+        });
+      }
+
+      const btn = document.getElementById('registerBtn');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating Account...';
+
+      try {
+        const res = await CareNestAPI.post('/accounts/register/', payload);
+        CareNestAPI.saveSession(res.data.tokens, res.data.user);
+        showToast('Account Created', `Welcome to CareNest, ${res.data.user.first_name}!`, 'success');
+
+        setTimeout(() => {
+          if (role === 'parent') {
+            window.location.href = '../parent/child_requirements.html';
+          } else {
+            window.location.href = '../caregiver/verification_documents.html';
+          }
+        }, 900);
+      } catch (err) {
+        const detail = err.errors ? Object.values(err.errors).flat().join(' ') : err.message;
+        showToast('Registration Failed', detail || err.message, 'danger');
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
     }
   </script>
 </body>

@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const budgetValue = document.getElementById('budgetValue');
   if (budgetRange && budgetValue) {
     budgetRange.addEventListener('input', (e) => {
-      budgetValue.textContent = `$${e.target.value}/hr`;
+      budgetValue.textContent = `₹${e.target.value}/hr`;
     });
   }
 });

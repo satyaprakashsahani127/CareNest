@@ -48,7 +48,7 @@
         <div class="dropdown">
           <button class="btn btn-light d-flex align-items-center gap-2 border rounded-pill px-2 py-1" data-bs-toggle="dropdown">
             <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&fit=crop&q=80" alt="Admin" class="rounded-circle" width="32" height="32" style="object-fit:cover;">
-            <span class="fw-semibold small d-none d-md-inline">Alex Vance (Super Admin)</span>
+            <span class="fw-semibold small d-none d-md-inline">Rajesh Kapoor (Super Admin)</span>
             <i class="bi bi-chevron-down small text-muted"></i>
           </button>
           <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3">
@@ -114,8 +114,8 @@
             <div class="stat-card">
               <div>
                 <span class="text-muted small fw-semibold">Total Users</span>
-                <h3 class="fw-bold my-1 text-dark">1,420</h3>
-                <span class="badge bg-primary-light text-primary small">1,120 Parents • 300 Caregivers</span>
+                <h3 class="fw-bold my-1 text-dark" id="statTotalUsers">—</h3>
+                <span class="badge bg-primary-light text-primary small" id="statUserSplit">Loading from API...</span>
               </div>
               <div class="stat-icon bg-primary-light text-primary">
                 <i class="bi bi-people-fill"></i>
@@ -127,7 +127,7 @@
             <div class="stat-card">
               <div>
                 <span class="text-muted small fw-semibold">Pending Verifications</span>
-                <h3 class="fw-bold my-1 text-warning">4 Queue</h3>
+                <h3 class="fw-bold my-1 text-warning" id="statPendingVerif">—</h3>
                 <span class="badge bg-warning-light text-dark small">Requires Admin Audit</span>
               </div>
               <div class="stat-icon bg-warning-light text-warning">
@@ -139,9 +139,9 @@
           <div class="col-sm-6 col-xl-3">
             <div class="stat-card">
               <div>
-                <span class="text-muted small fw-semibold">Monthly GMV</span>
-                <h3 class="fw-bold my-1 text-success">$42,850.00</h3>
-                <span class="badge bg-success-light text-success small">412 Sessions Booked</span>
+                <span class="text-muted small fw-semibold">Booking Volume</span>
+                <h3 class="fw-bold my-1 text-success" id="statGmv">—</h3>
+                <span class="badge bg-success-light text-success small" id="statBookingCount">Loading...</span>
               </div>
               <div class="stat-icon bg-success-light text-success">
                 <i class="bi bi-currency-dollar"></i>
@@ -152,9 +152,9 @@
           <div class="col-sm-6 col-xl-3">
             <div class="stat-card">
               <div>
-                <span class="text-muted small fw-semibold">AI Flagged Anomalies</span>
-                <h3 class="fw-bold my-1 text-danger">2 Suspicious</h3>
-                <span class="badge bg-danger-light text-danger small">NLP Fraud Filter</span>
+                <span class="text-muted small fw-semibold">Flagged Reviews</span>
+                <h3 class="fw-bold my-1 text-danger" id="statFlagged">—</h3>
+                <span class="badge bg-danger-light text-danger small">Moderation Queue</span>
               </div>
               <div class="stat-icon bg-danger-light text-danger">
                 <i class="bi bi-shield-fill-exclamation"></i>
@@ -179,14 +179,14 @@
                 <!-- Queue Item 1 -->
                 <div class="p-3 bg-light rounded-3 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 border" id="vItem1">
                   <div class="d-flex align-items-center gap-3">
-                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&auto=format&fit=crop&q=80" alt="Chloe Davis" class="rounded-circle border" width="46" height="46">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&auto=format&fit=crop&q=80" alt="Kavya Nair" class="rounded-circle border" width="46" height="46">
                     <div>
-                      <h6 class="fw-bold mb-0">Chloe Davis</h6>
+                      <h6 class="fw-bold mb-0">Kavya Nair</h6>
                       <small class="text-muted">Passport & Red Cross CPR Submitted</small>
                     </div>
                   </div>
                   <div class="d-flex gap-2">
-                    <button class="btn btn-success btn-sm px-3 fw-bold" onclick="showToast('Approved', 'Chloe Davis credentials verified and approved!', 'success'); document.getElementById('vItem1').remove();">
+                    <button class="btn btn-success btn-sm px-3 fw-bold" onclick="showToast('Approved', 'Kavya Nair credentials verified and approved!', 'success'); document.getElementById('vItem1').remove();">
                       Approve
                     </button>
                     <a href="verifications.html" class="btn btn-outline-secondary btn-sm">Inspect</a>
@@ -196,14 +196,14 @@
                 <!-- Queue Item 2 -->
                 <div class="p-3 bg-light rounded-3 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 border" id="vItem2">
                   <div class="d-flex align-items-center gap-3">
-                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80" alt="Daniel Lee" class="rounded-circle border" width="46" height="46">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80" alt="Vikram Joshi" class="rounded-circle border" width="46" height="46">
                     <div>
-                      <h6 class="fw-bold mb-0">Daniel Lee</h6>
+                      <h6 class="fw-bold mb-0">Vikram Joshi</h6>
                       <small class="text-muted">Police Clearance Report Submitted</small>
                     </div>
                   </div>
                   <div class="d-flex gap-2">
-                    <button class="btn btn-success btn-sm px-3 fw-bold" onclick="showToast('Approved', 'Daniel Lee credentials approved!', 'success'); document.getElementById('vItem2').remove();">
+                    <button class="btn btn-success btn-sm px-3 fw-bold" onclick="showToast('Approved', 'Vikram Joshi credentials approved!', 'success'); document.getElementById('vItem2').remove();">
                       Approve
                     </button>
                     <a href="verifications.html" class="btn btn-outline-secondary btn-sm">Inspect</a>
@@ -228,7 +228,7 @@
                 <div class="p-3 bg-danger-light rounded-3 border border-danger border-opacity-25" id="flagReview1">
                   <div class="d-flex justify-content-between align-items-start mb-1">
                     <span class="badge bg-danger text-white small">NLP Anomaly Confidence: 96.4%</span>
-                    <span class="text-muted small">Target: Elena Rodriguez</span>
+                    <span class="text-muted small">Target: Meera Iyer</span>
                   </div>
                   <p class="small text-dark fw-semibold mb-2">"best best good best service fast book now best great..."</p>
                   <div class="d-flex justify-content-between align-items-center">
@@ -257,6 +257,28 @@
   <!-- Bootstrap JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Custom JS -->
+  <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/live_admin.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (!CareNestAPI.isLoggedIn()) {
+        showToast('Admin Sign-In Required', 'Sign in as admin@carenest.org to load live database KPIs.', 'info');
+        return;
+      }
+      try {
+        const res = await CareNestAPI.get('/admin-panel/dashboard/');
+        const d = res.data || {};
+        document.getElementById('statTotalUsers').textContent = String(d.total_users ?? 0);
+        document.getElementById('statUserSplit').textContent = `${d.total_parents ?? 0} Parents • ${d.total_caregivers ?? 0} Caregivers`;
+        document.getElementById('statPendingVerif').textContent = `${d.pending_verifications ?? 0} Queue`;
+        document.getElementById('statGmv').textContent = `₹${d.booking_volume ?? '0.00'}`;
+        document.getElementById('statBookingCount').textContent = `${d.total_bookings ?? 0} Bookings`;
+        document.getElementById('statFlagged').textContent = `${d.flagged_reviews ?? 0} Flagged`;
+      } catch (err) {
+        showToast('API Notice', err.message, 'warning');
+      }
+    });
+  </script>
 </body>
 </html>
