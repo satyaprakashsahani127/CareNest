@@ -45,7 +45,7 @@ def _normalize_text(text):
 
 FALLBACK_REPLY = (
     "I'm not completely sure about that yet. Try asking about background checks, "
-    "cancellations & refunds, allergy/EpiPen safety, AI matching, booking steps, "
+    "cancellations & refunds, allergy/inhaler safety, AI matching, booking steps, "
     "or first-time sitter prep - or contact CareNest support."
 )
 

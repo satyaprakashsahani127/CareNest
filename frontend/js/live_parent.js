@@ -83,9 +83,12 @@ async function initPublicHome() {
         <div class="carenest-card p-4 h-100 bg-white d-flex flex-column justify-content-between">
           <div>
             <div class="d-flex justify-content-between align-items-start mb-2">
-              <div>
-                <h5 class="fw-bold mb-0">${esc(cg.full_name)}</h5>
-                <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> ${esc(tierLabel(cg.verification_tier))}</span>
+              <div class="d-flex gap-3 align-items-center">
+                <img src="${esc(CareNestAPI.getAvatar(cg.full_name))}" alt="${esc(cg.full_name)}" class="rounded-circle border" width="56" height="56" style="object-fit:cover;">
+                <div>
+                  <h5 class="fw-bold mb-0">${esc(cg.full_name)}</h5>
+                  <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> ${esc(tierLabel(cg.verification_tier))}</span>
+                </div>
               </div>
               <span class="fw-bold text-primary fs-5">${fmtMoney(cg.hourly_rate)}<small class="fs-7 text-muted">/hr</small></span>
             </div>
@@ -307,7 +310,7 @@ async function initChildRequirements() {
       language_preference: selects[1]?.value || "English",
       creative_play: Boolean(document.getElementById("creativePlay")?.checked),
       typical_schedule: selects[2]?.value,
-      max_hourly_rate: document.getElementById("budgetRange")?.value || 35,
+      max_hourly_rate: document.getElementById("budgetRange")?.value || 350,
     };
     try {
       await CareNestAPI.post("/bookings/child-requirements/", payload);
@@ -330,6 +333,9 @@ async function initParentListing() {
     container.innerHTML = items.map((cg) => `
       <div class="carenest-card p-4 bg-white shadow-sm w-100">
         <div class="row align-items-center g-3">
+          <div class="col-md-auto text-center">
+            <img src="${esc(CareNestAPI.getAvatar(cg.full_name))}" alt="${esc(cg.full_name)}" class="rounded-circle border" width="68" height="68" style="object-fit:cover;">
+          </div>
           <div class="col-md">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
               <h5 class="fw-bold mb-0">${esc(cg.full_name)}</h5>

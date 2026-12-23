@@ -68,8 +68,8 @@ def _build_match_reasons(profile, child_req, params):
 
     if child_req:
         if any("allerg" in c.lower() for c in (child_req.health_conditions or [])):
-            if "allerg" in skill_blob or "epipen" in skill_blob:
-                reasons.append("Trained in food allergy & EpiPen safety protocols.")
+            if "allerg" in skill_blob or "inhaler" in skill_blob:
+                reasons.append("Trained in food allergy & inhaler safety protocols.")
         if child_req.language_preference:
             lang_pref = child_req.language_preference.lower()
             matched_langs = [

@@ -17,11 +17,11 @@ MODEL_VERSION = "nlp-spam-tfidf-v1.0"
 # Seed labeled dataset (label: 0 = genuine, 1 = suspicious/spam)
 _TRAINING_SAMPLES = [
     # Genuine parent childcare reviews (0)
-    ("Neha was punctual, warm with our toddler Aarav, and followed his peanut allergy notes carefully.", 0),
+    ("Neha was punctual, warm with our toddler Aarav, and followed his nut & food allergy notes carefully.", 0),
     ("Arjun engaged our kids with creative arts, helped with math homework, and kept us updated.", 0),
-    ("Meera spoke gently in Spanish with our infant Ananya and logged every bottle feeding and nap.", 0),
+    ("Meera spoke gently in Hindi with our infant Ananya and logged every bottle feeding and nap.", 0),
     ("Very dependable babysitter who arrived ten minutes early and handled bedtime routines calmly.", 0),
-    ("She prepared nut-free snacks, checked the EpiPen location upon arrival, and communicated clearly.", 0),
+    ("She prepared nut-free snacks, checked the inhaler & allergy kit location upon arrival, and communicated clearly.", 0),
     ("Our preschooler loved building blocks and reading picture books all afternoon. Will book again.", 0),
     ("Great with newborns, practiced safe sleep positioning, and sent reassuring text updates.", 0),
     ("Slightly late due to traffic by five minutes, otherwise attentive, patient, and responsible.", 0),

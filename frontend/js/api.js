@@ -77,6 +77,24 @@ const CareNestAPI = (() => {
     return payload;
   }
 
+  const AVATAR_MAP = {
+    "neha verma": "../images/neha_verma.jpg",
+    "meera iyer": "../images/meera_iyer.jpg",
+    "arjun mehta": "../images/arjun_mehta.jpg",
+    "kavya nair": "../images/kavya_nair.jpg",
+    "priya sharma": "../images/priya_sharma.jpg",
+    "rohan deshmukh": "../images/rohan_deshmukh.jpg",
+    "rajesh kapoor": "../images/rajesh_kapoor.jpg",
+    "sunita patel": "../images/sunita_patel.jpg",
+    "suresh gupta": "../images/suresh_gupta.jpg",
+    "vikram joshi": "../images/vikram_joshi.jpg",
+  };
+
+  function getAvatar(fullName) {
+    const key = String(fullName || "").trim().toLowerCase();
+    return AVATAR_MAP[key] || "../images/neha_verma.jpg";
+  }
+
   return {
     BASE_URL,
     getAccessToken,
@@ -84,6 +102,7 @@ const CareNestAPI = (() => {
     isLoggedIn,
     saveSession,
     clearSession,
+    getAvatar,
     get: (path) => request(path, { method: "GET" }),
     post: (path, body) => request(path, { method: "POST", body }),
     put: (path, body) => request(path, { method: "PUT", body }),

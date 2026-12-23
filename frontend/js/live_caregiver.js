@@ -302,7 +302,7 @@ async function cgLocation() {
       const disp = document.getElementById("radiusDisplay");
       if (r && loc.travel_radius_miles) {
         r.value = loc.travel_radius_miles;
-        if (disp) disp.textContent = `Within ${r.value} miles`;
+        if (disp) disp.textContent = `Within ${r.value} km`;
       }
       if (document.getElementById("hasCar")) document.getElementById("hasCar").checked = Boolean(loc.has_vehicle);
       if (document.getElementById("cleanDmv")) document.getElementById("cleanDmv").checked = Boolean(loc.clean_driving_record);

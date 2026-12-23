@@ -43,7 +43,7 @@ class CareNestIntegrationTests(TestCase):
             parent=self.parent_profile,
             child_name="Aarav",
             age_category="Toddler (1 - 3 Years)",
-            health_conditions=["Peanut / Food Allergies"],
+            health_conditions=["Nut / Food Allergies"],
             required_certifications=["Pediatric CPR & First Aid"],
             language_preference="English",
             max_hourly_rate=Decimal("350.00"),
@@ -78,7 +78,7 @@ class CareNestIntegrationTests(TestCase):
         CaregiverSkill.objects.create(
             caregiver=self.cg_profile,
             category="Medical & Emergency Safety",
-            name="Food Allergy & EpiPen Administration",
+            name="Food Allergy & Inhaler First Aid",
             proficiency="Advanced",
             is_verified=True,
         )
@@ -242,7 +242,7 @@ class CareNestIntegrationTests(TestCase):
                 "caregiver_id": self.cg_profile.pk,
                 "rating": 5,
                 "headline": "Wonderful allergy-safe care",
-                "comment": "Neha was punctual, warm with our toddler Aarav, and followed his peanut allergy notes carefully.",
+                "comment": "Neha was punctual, warm with our toddler Aarav, and followed his nut & food allergy notes carefully.",
             },
             format="json",
             **parent_hdr,

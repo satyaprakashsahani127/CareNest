@@ -31,7 +31,7 @@
 
         <div class="dropdown">
           <button class="btn btn-light d-flex align-items-center gap-2 border rounded-pill px-2 py-1" data-bs-toggle="dropdown">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Priya Sharma" class="rounded-circle" width="32" height="32" style="object-fit:cover;">
+            <img src="../images/priya_sharma.jpg" alt="Priya Sharma" class="rounded-circle" width="32" height="32" style="object-fit:cover;">
             <span class="fw-semibold small d-none d-md-inline">Priya Sharma</span>
             <i class="bi bi-chevron-down small text-muted"></i>
           </button>
@@ -85,7 +85,7 @@
               <div class="col-md-4">
                 <div class="input-group">
                   <span class="input-group-text bg-light border-end-0"><i class="bi bi-geo-alt text-muted"></i></span>
-                  <input type="text" class="form-control border-start-0" placeholder="City or Postal Code" value="Mumbai, Maharashtra">
+                  <input type="text" class="form-control border-start-0" placeholder="City or PIN Code" value="Mumbai, Maharashtra">
                 </div>
               </div>
               <div class="col-md-3">
@@ -196,7 +196,7 @@
                   <div>
                     <div class="d-flex justify-content-between align-items-start mb-2">
                       <div class="d-flex gap-3 align-items-center">
-                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&auto=format&fit=crop&q=80" alt="Neha Verma" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
+                        <img src="../images/neha_verma.jpg" alt="Neha Verma" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
                         <div>
                           <h6 class="fw-bold mb-0">Neha Verma</h6>
                           <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verified</span>
@@ -234,7 +234,7 @@
                   <div>
                     <div class="d-flex justify-content-between align-items-start mb-2">
                       <div class="d-flex gap-3 align-items-center">
-                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=120&auto=format&fit=crop&q=80" alt="Meera Iyer" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
+                        <img src="../images/meera_iyer.jpg" alt="Meera Iyer" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
                         <div>
                           <h6 class="fw-bold mb-0">Meera Iyer</h6>
                           <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verified</span>
@@ -250,7 +250,7 @@
                       <span class="badge bg-light text-muted ms-auto"><i class="bi bi-geo-alt me-1"></i>2.4 km</span>
                     </div>
 
-                    <p class="text-muted small mb-3">Specialized in Special Needs and Autism spectrum support. Fluent in English and Spanish. 8+ years of dedicated experience.</p>
+                    <p class="text-muted small mb-3">Specialized in Special Needs and Autism spectrum support. Fluent in English and Hindi. 8+ years of dedicated experience.</p>
 
                     <div class="d-flex flex-wrap gap-1 mb-3">
                       <span class="badge-skill">Special Needs</span>
@@ -272,7 +272,7 @@
                   <div>
                     <div class="d-flex justify-content-between align-items-start mb-2">
                       <div class="d-flex gap-3 align-items-center">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80" alt="Arjun Mehta" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
+                        <img src="../images/arjun_mehta.jpg" alt="Arjun Mehta" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
                         <div>
                           <h6 class="fw-bold mb-0">Arjun Mehta</h6>
                           <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verified</span>
@@ -310,7 +310,7 @@
                   <div>
                     <div class="d-flex justify-content-between align-items-start mb-2">
                       <div class="d-flex gap-3 align-items-center">
-                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&auto=format&fit=crop&q=80" alt="Kavya Nair" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
+                        <img src="../images/kavya_nair.jpg" alt="Kavya Nair" class="rounded-circle border" width="60" height="60" style="object-fit:cover;">
                         <div>
                           <h6 class="fw-bold mb-0">Kavya Nair</h6>
                           <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verified</span>
@@ -386,6 +386,15 @@
       header.className = 'd-flex justify-content-between align-items-start mb-2';
 
       const leftInfo = document.createElement('div');
+      leftInfo.className = 'd-flex gap-3 align-items-center';
+      const avatar = document.createElement('img');
+      avatar.src = CareNestAPI.getAvatar(cg.full_name);
+      avatar.alt = cg.full_name;
+      avatar.className = 'rounded-circle border';
+      avatar.width = 56;
+      avatar.height = 56;
+      avatar.style.objectFit = 'cover';
+      const textWrap = document.createElement('div');
       const nameEl = document.createElement('h6');
       nameEl.className = 'fw-bold mb-1';
       nameEl.textContent = cg.full_name;
@@ -393,8 +402,10 @@
       badge.className = 'badge-verified';
       badge.innerHTML = '<i class="bi bi-patch-check-fill"></i> ';
       badge.appendChild(document.createTextNode(cg.verification_tier === 'tier_3' ? 'Tier 3 Verified' : 'Verified'));
-      leftInfo.appendChild(nameEl);
-      leftInfo.appendChild(badge);
+      textWrap.appendChild(nameEl);
+      textWrap.appendChild(badge);
+      leftInfo.appendChild(avatar);
+      leftInfo.appendChild(textWrap);
 
       const rate = document.createElement('span');
       rate.className = 'fw-bold text-primary fs-5';
@@ -462,7 +473,7 @@
       const maxRate = maxRateEl ? parseInt(maxRateEl.textContent.replace(/\D/g, ''), 10) : 1000;
       const params = new URLSearchParams({ sort, max_rate: maxRate });
       const searchInput = document.querySelector('input[placeholder*="Search by skill"]');
-      const locInput = document.querySelector('input[placeholder*="City or Postal Code"]');
+      const locInput = document.querySelector('input[placeholder*="City or PIN Code"]');
       if (searchInput && searchInput.value.trim()) params.set('q', searchInput.value.trim());
       if (locInput && locInput.value.trim()) params.set('location', locInput.value.trim());
 

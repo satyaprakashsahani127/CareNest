@@ -31,7 +31,7 @@
 
         <div class="dropdown">
           <button class="btn btn-light d-flex align-items-center gap-2 border rounded-pill px-2 py-1" data-bs-toggle="dropdown">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Priya Sharma" class="rounded-circle" width="32" height="32" style="object-fit:cover;">
+            <img src="../images/priya_sharma.jpg" alt="Priya Sharma" class="rounded-circle" width="32" height="32" style="object-fit:cover;">
             <span class="fw-semibold small d-none d-md-inline">Priya Sharma</span>
             <i class="bi bi-chevron-down small text-muted"></i>
           </button>
@@ -99,7 +99,7 @@
               
               <div class="col-md-3 text-center">
                 <div class="position-relative d-inline-block">
-                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=160&auto=format&fit=crop&q=80" alt="Neha Verma" class="rounded-circle border" width="90" height="90" style="object-fit:cover;">
+                  <img src="../images/neha_verma.jpg" alt="Neha Verma" class="rounded-circle border" width="90" height="90" style="object-fit:cover;">
                   <span class="badge bg-warning text-dark position-absolute top-0 start-0 translate-middle rounded-circle shadow-sm" style="width: 28px; height: 28px; line-height: 20px; font-weight: bold;">#1</span>
                 </div>
                 <h6 class="fw-bold mt-2 mb-0">Neha Verma</h6>
@@ -139,7 +139,7 @@
                   <span class="fw-bold text-dark d-block mb-1"><i class="bi bi-stars text-warning me-1"></i>Why Neha matches Aarav:</span>
                   <ul class="list-unstyled mb-0 text-muted d-flex flex-column gap-1">
                     <li><i class="bi bi-check-circle-fill text-success me-1"></i> Certified in <strong>Pediatric CPR & First Aid</strong>.</li>
-                    <li><i class="bi bi-check-circle-fill text-success me-1"></i> Trained in <strong>Peanut Allergy Protocols</strong> & EpiPen care.</li>
+                    <li><i class="bi bi-check-circle-fill text-success me-1"></i> Trained in <strong>Food Allergy Protocols</strong> & allergy kit & inhaler care.</li>
                     <li><i class="bi bi-check-circle-fill text-success me-1"></i> Close proximity: <strong>1.2 km</strong> from your home address.</li>
                   </ul>
                 </div>
@@ -166,7 +166,7 @@
               
               <div class="col-md-3 text-center">
                 <div class="position-relative d-inline-block">
-                  <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=160&auto=format&fit=crop&q=80" alt="Meera Iyer" class="rounded-circle border" width="90" height="90" style="object-fit:cover;">
+                  <img src="../images/meera_iyer.jpg" alt="Meera Iyer" class="rounded-circle border" width="90" height="90" style="object-fit:cover;">
                   <span class="badge bg-light text-dark border position-absolute top-0 start-0 translate-middle rounded-circle shadow-sm" style="width: 28px; height: 28px; line-height: 20px; font-weight: bold;">#2</span>
                 </div>
                 <h6 class="fw-bold mt-2 mb-0">Meera Iyer</h6>
@@ -204,7 +204,7 @@
                   <span class="fw-bold text-dark d-block mb-1"><i class="bi bi-stars text-warning me-1"></i>Why Meera matches Aarav:</span>
                   <ul class="list-unstyled mb-0 text-muted d-flex flex-column gap-1">
                     <li><i class="bi bi-check-circle-fill text-success me-1"></i> <strong>Special Needs & Developmental</strong> certified.</li>
-                    <li><i class="bi bi-check-circle-fill text-success me-1"></i> <strong>Bilingual</strong> (English & Spanish).</li>
+                    <li><i class="bi bi-check-circle-fill text-success me-1"></i> <strong>Bilingual</strong> (English & Hindi).</li>
                     <li><i class="bi bi-check-circle-fill text-success me-1"></i> Location: <strong>2.4 km</strong> away.</li>
                   </ul>
                 </div>
@@ -231,7 +231,7 @@
               
               <div class="col-md-3 text-center">
                 <div class="position-relative d-inline-block">
-                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&auto=format&fit=crop&q=80" alt="Arjun Mehta" class="rounded-circle border" width="90" height="90" style="object-fit:cover;">
+                  <img src="../images/arjun_mehta.jpg" alt="Arjun Mehta" class="rounded-circle border" width="90" height="90" style="object-fit:cover;">
                   <span class="badge bg-light text-dark border position-absolute top-0 start-0 translate-middle rounded-circle shadow-sm" style="width: 28px; height: 28px; line-height: 20px; font-weight: bold;">#3</span>
                 </div>
                 <h6 class="fw-bold mt-2 mb-0">Arjun Mehta</h6>
@@ -333,9 +333,19 @@
       // Left column
       const left = document.createElement('div');
       left.className = 'col-md-3 text-center';
+      const avatarWrap = document.createElement('div');
+      avatarWrap.className = 'position-relative d-inline-block mb-2';
+      const avatar = document.createElement('img');
+      avatar.src = CareNestAPI.getAvatar(item.full_name);
+      avatar.alt = item.full_name;
+      avatar.className = 'rounded-circle border';
+      avatar.width = 84;
+      avatar.height = 84;
+      avatar.style.objectFit = 'cover';
       const rankBadge = document.createElement('span');
-      rankBadge.className = 'badge rounded-pill mb-2 ' + (rank === 1 ? 'bg-warning text-dark' : 'bg-light text-dark border');
-      rankBadge.textContent = `Rank #${rank}`;
+      rankBadge.className = 'badge position-absolute top-0 start-0 translate-middle rounded-pill shadow-sm ' + (rank === 1 ? 'bg-warning text-dark' : 'bg-light text-dark border');
+      rankBadge.textContent = `#${rank}`;
+      avatarWrap.append(avatar, rankBadge);
       const nameEl = document.createElement('h6');
       nameEl.className = 'fw-bold mb-1';
       nameEl.textContent = item.full_name;
@@ -345,7 +355,7 @@
       const rateEl = document.createElement('div');
       rateEl.className = 'fw-bold text-primary fs-5 mt-2';
       rateEl.textContent = `₹${parseFloat(item.hourly_rate).toFixed(0)}/hr`;
-      left.append(rankBadge, nameEl, document.createElement('br'), verif, rateEl);
+      left.append(avatarWrap, nameEl, document.createElement('br'), verif, rateEl);
 
       // Middle column
       const mid = document.createElement('div');
